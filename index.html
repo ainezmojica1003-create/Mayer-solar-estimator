@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#021A33">
+
+  <title>Mayer | Solar System Estimator</title>
+
+  <style>
+    :root {
+      --mayer-blue: #043B6D;
+      --mayer-night: #021A33;
+      --mayer-sky: #458BCA;
+      --mayer-gold: #FEDB69;
+      --mayer-cloud: #E4EEF7;
+
+      --white: #FFFFFF;
+      --text-dark: #172B3D;
+      --text-muted: #64778A;
+
+      /* Confirmed image filenames */
+      --background-image: url("./assets/images/specialist-technician-professional-engineer-with-laptop-tablet-maintenance-checking-installing-solar-roof-panel-factory-rooftop-sunlight-engineers-team-survey-check-solar-panel-roof.jpg");
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text-dark);
+    }
+
+    /* PAGE BACKGROUND */
+
+    .page-background {
+      min-height: 100vh;
+      width: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 45px 20px;
+
+      background-color: var(--mayer-night);
+
+      background-image:
+        linear-gradient(
+          rgba(2, 26, 51, 0.48),
+          rgba(2, 26, 51, 0.68)
+        ),
+        var(--background-image);
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* MAIN CARD */
+
+    .estimator-card {
+      width: 100%;
+      max-width: 850px;
+
+      background: var(--white);
+
+      border-radius: 16px;
+      overflow: hidden;
+
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+    }
+
+    /* HEADER */
+
+    .card-header {
+      min-height: 105px;
+      padding: 22px 35px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+
+      background: var(--mayer-blue);
+      border-bottom: 4px solid var(--mayer-gold);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .mayer-logo {
+      display: block;
+      width: 175px;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .header-tagline {
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* CONTENT */
+
+    .card-content {
+      padding: 38px 40px 32px;
+    }
+
+    .eyebrow {
+      color: var(--mayer-sky);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .main-title {
+      color: var(--mayer-night);
+      font-size: clamp(25px, 4vw, 34px);
+      line-height: 1.2;
+      margin-bottom: 13px;
+    }
+
+    .description {
+      max-width: 650px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    /* USAGE SLIDER */
+
+    .usage-panel {
+      padding: 26px 28px;
+      background: var(--mayer-cloud);
+      border: 1px solid #D4E2EF;
+      border-radius: 13px;
+      margin-bottom: 27px;
+    }
+
+    .usage-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .usage-label {
+      color: var(--mayer-night);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .usage-value {
+      color: var(--mayer-blue);
+      font-size: 21px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .usage-unit {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .slider {
+      width: 100%;
+      height: 8px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #C2D5E7;
+      border-radius: 20px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      background: var(--mayer-blue);
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(4, 59, 109, 0.3);
+      cursor: grab;
+    }
+
+    .slider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      background: var(--mayer-blue);
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      cursor: grab;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-top: 13px;
+    }
+
+    /* RESULTS */
+
+    .results-heading {
+      color: var(--mayer-night);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .result-box {
+      min-height: 155px;
+      padding: 23px 22px;
+      border: 1px solid #DCE6EF;
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .result-box.primary {
+      background: var(--mayer-blue);
+      border-color: var(--mayer-blue);
+    }
+
+    .result-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .result-box.primary .result-label {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .result-number {
+      color: var(--mayer-blue);
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .result-box.primary .result-number {
+      color: var(--white);
+    }
+
+    .result-description {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .result-box.primary .result-description {
+      color: rgba(255, 255, 255, 0.80);
+    }
+
+    /* DISCLAIMER */
+
+    .disclaimer {
+      margin-top: 25px;
+      padding-top: 19px;
+      border-top: 1px solid #E5EAF0;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .disclaimer strong {
+      color: var(--mayer-blue);
+    }
+
+    /* FOOTER */
+
+    .card-footer {
+      padding: 16px 40px;
+      background: #F5F8FB;
+      border-top: 1px solid #E5EAF0;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-text {
+      color: var(--text-muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .footer-brand {
+      color: var(--mayer-blue);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 600px) {
+      .page-background {
+        padding: 20px 12px;
+        background-attachment: scroll;
+      }
+
+      .card-header {
+        min-height: auto;
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .mayer-logo {
+        width: 150px;
+      }
+
+      .header-tagline {
+        text-align: left;
+      }
+
+      .card-content {
+        padding: 27px 20px;
+      }
+
+      .usage-panel {
+        padding: 21px 17px;
+      }
+
+      .usage-heading {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .result-box {
+        min-height: 135px;
+      }
+
+      .card-footer {
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page-background">
+
+    <section class="estimator-card">
+
+      <header class="card-header">
+
+        <div class="logo-container">
+          <img
+            src="./assets/images/mayer-logo-horizontal.png"
+            alt="Mayer Logo"
+            class="mayer-logo"
+          >
+        </div>
+
+        <p class="header-tagline">
+          Smarter Energy Solutions.<br>
+          Built for a Brighter Future.
+        </p>
+
+      </header>
+
+      <div class="card-content">
+
+        <p class="eyebrow">Solar Planning Tool</p>
+
+        <h1 class="main-title">
+          Solar System Estimator
+        </h1>
+
+        <p class="description">
+          Estimate a recommended solar panel system size based on
+          your annual electricity consumption. Adjust the slider
+          below to explore the estimated system requirements.
+        </p>
+
+        <section class="usage-panel">
+
+          <div class="usage-heading">
+
+            <label for="usageSlider" class="usage-label">
+              Annual Electricity Usage
+            </label>
+
+            <div class="usage-value">
+              <span id="usageValue">12,000</span>
+              <span class="usage-unit">kWh/year</span>
+            </div>
+
+          </div>
+
+          <input
+            type="range"
+            id="usageSlider"
+            class="slider"
+            min="4000"
+            max="24000"
+            step="500"
+            value="12000"
+          >
+
+          <div class="slider-labels">
+            <span>4,000 kWh</span>
+            <span>14,000 kWh</span>
+            <span>24,000 kWh</span>
+          </div>
+
+        </section>
+
+        <h2 class="results-heading">
+          Estimated System Requirements
+        </h2>
+
+        <div class="results-grid">
+
+          <article class="result-box primary">
+
+            <p class="result-label">Recommended Array</p>
+
+            <div class="result-number">
+              <span id="panelCount">20</span>
+            </div>
+
+            <p class="result-description">
+              Estimated number of 400W solar panels
+            </p>
+
+          </article>
+
+          <article class="result-box">
+
+            <p class="result-label">System Capacity</p>
+
+            <div class="result-number">
+              <span id="systemCapacity">8.0</span>
+              <span style="font-size:19px;">kWp</span>
+            </div>
+
+            <p class="result-description">
+              Estimated DC module nameplate capacity
+            </p>
+
+          </article>
+
+        </div>
+
+        <div class="disclaimer">
+
+          <strong>Important Notice:</strong>
+
+          This estimator provides an illustrative planning estimate
+          using an assumed annual energy yield of 600 kWh per 400W
+          panel. Actual system requirements may vary depending on
+          location, roof orientation, shading, equipment selection,
+          site conditions, and professional engineering assessment.
+          This is not a quotation or a guarantee of energy production.
+
+        </div>
+
+      </div>
+
+      <footer class="card-footer">
+
+        <p class="footer-text">
+          For preliminary planning purposes only.
+        </p>
+
+        <p class="footer-brand">MAYER</p>
+
+      </footer>
+
+    </section>
+
+  </main>
+
+  <script>
+    /* CONFIGURATION */
+
+    const CONFIG = {
+      minimumUsage: 4000,
+      maximumUsage: 24000,
+      step: 500,
+      defaultUsage: 12000,
+      panelWattage: 400,
+      annualYieldPerPanel: 600
+    };
+
+    /* ELEMENTS */
+
+    const slider = document.getElementById("usageSlider");
+    const usageDisplay = document.getElementById("usageValue");
+    const panelDisplay = document.getElementById("panelCount");
+    const capacityDisplay =
+      document.getElementById("systemCapacity");
+
+    /* FORMAT NUMBERS */
+
+    function formatNumber(value) {
+      return new Intl.NumberFormat("en-US").format(value);
+    }
+
+    /* CALCULATE SYSTEM */
+
+    function calculateSolarSystem(annualUsage) {
+      const panels = Math.ceil(
+        annualUsage / CONFIG.annualYieldPerPanel
+      );
+
+      const capacity =
+        (panels * CONFIG.panelWattage) / 1000;
+
+      return {
+        panels: panels,
+        capacity: capacity
+      };
+    }
+
+    /* UPDATE RESULTS */
+
+    function updateEstimator() {
+      const annualUsage = Number(slider.value);
+
+      const result = calculateSolarSystem(annualUsage);
+
+      usageDisplay.textContent =
+        formatNumber(annualUsage);
+
+      panelDisplay.textContent =
+        formatNumber(result.panels);
+
+      capacityDisplay.textContent =
+        result.capacity.toFixed(1);
+    }
+
+    /* INITIALIZE */
+
+    slider.min = CONFIG.minimumUsage;
+    slider.max = CONFIG.maximumUsage;
+    slider.step = CONFIG.step;
+    slider.value = CONFIG.defaultUsage;
+
+    slider.addEventListener("input", updateEstimator);
+
+    updateEstimator();
+  </script>
+
+</body>
+</html>
