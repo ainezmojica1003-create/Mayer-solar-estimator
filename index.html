@@ -38,14 +38,20 @@
     /* ==========================================================================
        2. RESET & BASE DOCUMENT STYLES
        ========================================================================== */
-    * {
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    html,
     body {
-      min-height: 100vh;
+      min-height: 100%;
+    }
+
+    body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       color: var(--ink-strong);
       background-color: var(--mayer-night);
@@ -61,6 +67,7 @@
        3. PAGE BACKDROP & CENTERING
        ========================================================================== */
     .page-background {
+      position: relative;
       min-height: 100vh;
       width: 100%;
       padding: 40px 20px;
@@ -73,8 +80,8 @@
       background-image:
         linear-gradient(
           180deg,
-          rgba(2, 26, 51, 0.58) 0%,
-          rgba(2, 26, 51, 0.74) 100%
+          rgba(2, 26, 51, 0.56) 0%,
+          rgba(2, 26, 51, 0.72) 100%
         ),
         var(--background-image);
       background-size: cover;
@@ -87,13 +94,15 @@
        4. ESTIMATOR SHELL & TOP BAR
        ========================================================================== */
     .estimator-card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 780px;
       background: var(--card-bg);
       border: 1px solid var(--hairline);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 18px 44px rgba(2, 16, 32, 0.28);
+      box-shadow: 0 18px 44px rgba(2, 16, 32, 0.34);
     }
 
     .card-header {
@@ -112,7 +121,6 @@
       align-items: center;
     }
 
-    /* Larger logo size so Mayer reads immediately in the header */
     .mayer-logo {
       display: block;
       width: 182px;
@@ -122,7 +130,7 @@
     }
 
     .header-note {
-      color: rgba(255, 255, 255, 0.84);
+      color: rgba(255, 255, 255, 0.86);
       font-size: 12px;
       font-weight: 500;
       text-align: right;
@@ -151,7 +159,6 @@
       flex-wrap: wrap;
     }
 
-    /* Subtle Mayer badge next to the main heading for stronger brand recall */
     .mayer-tag {
       font-size: 11px;
       font-weight: 700;
@@ -168,4 +175,469 @@
       font-size: clamp(22px, 3.2vw, 28px);
       font-weight: 700;
       letter-spacing: -0.02em;
-      color: var
+      color: var(--ink-strong);
+    }
+
+    .spec-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .description {
+      color: var(--ink-body);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 60ch;
+      margin-bottom: 24px;
+    }
+
+    /* ==========================================================================
+       6. USAGE INPUT & PRESETS
+       ========================================================================== */
+    .usage-panel {
+      background: var(--surface-tint);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .usage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .usage-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-strong);
+    }
+
+    .usage-readout {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--mayer-blue);
+    }
+
+    .usage-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .slider {
+      width: 100%;
+      height: 6px;
+      appearance: none;
+      -webkit-appearance: none;
+      background: #D3DFEA;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--mayer-blue);
+      border: 3px solid var(--card-bg);
+      box-shadow: 0 1px 4px rgba(2, 26, 51, 0.35);
+      cursor: pointer;
+    }
+
+    .slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--mayer-blue);
+      border: 3px solid var(--card-bg);
+      box-shadow: 0 1px 4px rgba(2, 26, 51, 0.35);
+      cursor: pointer;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Quick reference presets for common annual consumption levels */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .preset-caption {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-body);
+      background: var(--card-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--hairline-strong);
+      color: var(--mayer-blue);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--mayer-blue);
+      border-color: var(--mayer-blue);
+      color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       7. OUTPUT CARDS & FORMULA BREAKDOWN
+       ========================================================================== */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .result-box {
+      background: var(--card-bg);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--mayer-sky);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+
+    .result-box.primary {
+      border-left-color: var(--mayer-blue);
+      background: #FAFCFE;
+    }
+
+    .result-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .result-number {
+      font-size: clamp(28px, 4.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--mayer-blue);
+      margin-bottom: 8px;
+    }
+
+    .result-unit-inline {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-left: 3px;
+    }
+
+    .result-description {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .math-line {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       8. ASSUMPTIONS NOTE & FOOTER
+       ========================================================================== */
+    .disclaimer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer strong {
+      color: var(--ink-body);
+      font-weight: 600;
+    }
+
+    .card-footer {
+      padding: 14px 32px;
+      background: var(--surface-tint);
+      border-top: 1px solid var(--hairline);
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--mayer-blue);
+      border-bottom: 2px solid var(--mayer-gold);
+      padding-bottom: 1px;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE ADJUSTMENTS
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .page-background {
+        padding: 18px 12px;
+        background-attachment: scroll;
+      }
+
+      .card-header {
+        padding: 16px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .mayer-logo {
+        width: 154px;
+      }
+
+      .header-note {
+        text-align: left;
+        font-size: 11.5px;
+      }
+
+      .card-content {
+        padding: 24px 20px 22px;
+      }
+
+      .usage-panel {
+        padding: 18px;
+      }
+
+      .usage-header {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-footer {
+        padding: 13px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page-background">
+    <section class="estimator-card" aria-label="Solar System Estimator">
+
+      <!-- Brand header -->
+      <header class="card-header">
+        <div class="logo-container">
+          <img
+            src="./mayer-logo-horizontal.png"
+            alt="Mayer"
+            class="mayer-logo"
+          >
+        </div>
+        <p class="header-note">Mayer Solar · Preliminary array sizing</p>
+      </header>
+
+      <!-- Main calculator workspace -->
+      <div class="card-content">
+        <div class="title-row">
+          <div class="title-group">
+            <span class="mayer-tag">Mayer</span>
+            <h1 class="main-title">Solar System Estimator</h1>
+          </div>
+          <span class="spec-pill tabular">400 W modules · 600 kWh/yr yield</span>
+        </div>
+
+        <p class="description">
+          Move the slider or pick a typical usage profile to see an approximate
+          panel count and DC capacity for your annual electricity demand.
+        </p>
+
+        <!-- Annual kWh input controls -->
+        <section class="usage-panel" aria-label="Annual electricity usage controls">
+          <div class="usage-header">
+            <label for="usageSlider" class="usage-label">Annual electricity usage</label>
+            <div class="usage-readout tabular">
+              <span id="usageValue">12,000</span><span class="usage-unit">kWh / yr</span>
+            </div>
+          </div>
+
+          <input
+            type="range"
+            id="usageSlider"
+            class="slider"
+            min="4000"
+            max="24000"
+            step="500"
+            value="12000"
+          >
+
+          <div class="slider-scale tabular">
+            <span>4,000 kWh</span>
+            <span>14,000 kWh</span>
+            <span>24,000 kWh</span>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Common usage presets">
+            <span class="preset-caption">Presets:</span>
+            <button type="button" class="preset-btn tabular" data-usage="6000">6,000 kWh</button>
+            <button type="button" class="preset-btn tabular" data-usage="12000">12,000 kWh</button>
+            <button type="button" class="preset-btn tabular" data-usage="18000">18,000 kWh</button>
+            <button type="button" class="preset-btn tabular" data-usage="24000">24,000 kWh</button>
+          </div>
+        </section>
+
+        <!-- Calculated output metrics -->
+        <div class="results-grid">
+          <article class="result-box primary">
+            <p class="result-label">Estimated panels</p>
+            <div class="result-number tabular">
+              <span id="panelCount">20</span>
+            </div>
+            <p class="result-description">400 W modules (rounded up to whole panels)</p>
+          </article>
+
+          <article class="result-box">
+            <p class="result-label">DC system size</p>
+            <div class="result-number tabular">
+              <span id="systemCapacity">8.0</span><span class="result-unit-inline">kWp</span>
+            </div>
+            <p class="result-description">Combined module nameplate rating</p>
+          </article>
+        </div>
+
+        <!-- Transparent formula summary -->
+        <p class="math-line tabular" id="formulaSummary">
+          12,000 kWh ÷ 600 kWh/panel = 20 panels × 0.40 kW = 8.0 kWp
+        </p>
+
+        <!-- Planning assumptions -->
+        <div class="disclaimer">
+          <strong>Planning note:</strong> Estimates assume 600 kWh generated per 400 W
+          panel annually. Roof azimuth, tilt, shading, inverter sizing, and local irradiance
+          will shift actual output; use this for initial scoping rather than a final quote.
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        <p class="footer-text">Mayer Solar · Initial scoping estimate only.</p>
+        <p class="footer-brand">MAYER</p>
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        minimumUsage: 4000,
+        maximumUsage: 24000,
+        step: 500,
+        defaultUsage: 12000,
+        panelWattage: 400,
+        annualYieldPerPanel: 600
+      };
+
+      const slider = document.getElementById("usageSlider");
+      const usageDisplay = document.getElementById("usageValue");
+      const panelDisplay = document.getElementById("panelCount");
+      const capacityDisplay = document.getElementById("systemCapacity");
+      const formulaSummary = document.getElementById("formulaSummary");
+      const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+
+      if (!slider || !usageDisplay || !panelDisplay || !capacityDisplay || !formulaSummary) {
+        return;
+      }
+
+      function formatNumber(value) {
+        return new Intl.NumberFormat("en-US").format(value);
+      }
+
+      function calculateSolarSystem(annualUsage) {
+        const panels = Math.ceil(annualUsage / CONFIG.annualYieldPerPanel);
+        const capacity = (panels * CONFIG.panelWattage) / 1000;
+        return { panels, capacity };
+      }
+
+      function syncPresetState(annualUsage) {
+        presetButtons.forEach((btn) => {
+          const presetValue = Number(btn.dataset.usage);
+          btn.setAttribute("aria-pressed", String(presetValue === annualUsage));
+        });
+      }
+
+      function updateEstimator() {
+        const annualUsage = Number(slider.value) || CONFIG.defaultUsage;
+        const { panels, capacity } = calculateSolarSystem(annualUsage);
+        const panelKw = (CONFIG.panelWattage / 1000).toFixed(2);
+
+        usageDisplay.textContent = formatNumber(annualUsage);
+        panelDisplay.textContent = formatNumber(panels);
+        capacityDisplay.textContent = capacity.toFixed(1);
+
+        formulaSummary.textContent =
+          `${formatNumber(annualUsage)} kWh ÷ ${formatNumber(CONFIG.annualYieldPerPanel)} kWh/panel` +
+          ` = ${formatNumber(panels)} panels × ${panelKw} kW = ${capacity.toFixed(1)} kWp`;
+
+        syncPresetState(annualUsage);
+      }
+
+      slider.min = CONFIG.minimumUsage;
+      slider.max = CONFIG.maximumUsage;
+      slider.step = CONFIG.step;
+      slider.value = CONFIG.defaultUsage;
+
+      slider.addEventListener("input", updateEstimator);
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          slider.value = btn.dataset.usage;
+          updateEstimator();
+        });
+      });
+
+      updateEstimator();
+    })();
+  </script>
+</body>
+</html>
