@@ -19,8 +19,8 @@
       --text-dark: #172B3D;
       --text-muted: #64778A;
 
-      /* Root-level repository filenames */
-      --background-image: url("./specialist-technician-professional-engineer-with-laptop-tablet-maintenance-checking-installing-solar-roof-panel-factory-rooftop-sunlight-engineers-team-survey-check-solar-panel-roof.png");
+      /* Root-level repository filename */
+      --background-image: url("./specialist-technician-professional-engineer-with-laptop-tablet-maintenance-checking-installing-solar-roof-panel-factory-rooftop-sunlight-engineers-team-survey-check-solar-panel-roof.jpg");
     }
 
     * {
@@ -555,31 +555,4 @@
     /* UPDATE RESULTS */
 
     function updateEstimator() {
-      const annualUsage = Number(slider.value);
-
-      const result = calculateSolarSystem(annualUsage);
-
-      usageDisplay.textContent =
-        formatNumber(annualUsage);
-
-      panelDisplay.textContent =
-        formatNumber(result.panels);
-
-      capacityDisplay.textContent =
-        result.capacity.toFixed(1);
-    }
-
-    /* INITIALIZE */
-
-    slider.min = CONFIG.minimumUsage;
-    slider.max = CONFIG.maximumUsage;
-    slider.step = CONFIG.step;
-    slider.value = CONFIG.defaultUsage;
-
-    slider.addEventListener("input", updateEstimator);
-
-    updateEstimator();
-  </script>
-
-</body>
-</html>
+      const annualUsage
