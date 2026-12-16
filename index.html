@@ -1,28 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Character encoding and responsive viewport settings -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Browser toolbar theme color on mobile devices -->
   <meta name="theme-color" content="#021A33">
 
   <title>Mayer | Solar System Estimator</title>
 
   <style>
+    /* ==========================================================================
+       1. BRAND COLOR PALETTE & ASSET VARIABLES
+       ========================================================================== */
     :root {
+      /* Primary Mayer brand colors */
       --mayer-blue: #043B6D;
       --mayer-night: #021A33;
       --mayer-sky: #458BCA;
       --mayer-gold: #FEDB69;
       --mayer-cloud: #E4EEF7;
 
+      /* Neutral UI & typography colors */
       --white: #FFFFFF;
       --text-dark: #172B3D;
       --text-muted: #64778A;
 
-      /* Root-level repository filename */
+      /* Full-bleed background image stored in the repository root */
       --background-image: url("./specialist-technician-professional-engineer-with-laptop-tablet-maintenance-checking-installing-solar-roof-panel-factory-rooftop-sunlight-engineers-team-survey-check-solar-panel-roof.jpg");
     }
 
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE TYPOGRAPHY
+       ========================================================================== */
     * {
       margin: 0;
       padding: 0;
@@ -35,20 +45,23 @@
       color: var(--text-dark);
     }
 
-    /* PAGE BACKGROUND */
-
+    /* ==========================================================================
+       3. PAGE BACKGROUND & CENTERING WRAPPER
+       ========================================================================== */
     .page-background {
       min-height: 100vh;
       width: 100%;
 
+      /* Center the estimator card vertically and horizontally */
       display: flex;
       align-items: center;
       justify-content: center;
-
       padding: 45px 20px;
 
+      /* Fallback color while the background image loads */
       background-color: var(--mayer-night);
 
+      /* Dark navy gradient overlay for text contrast over the rooftop photo */
       background-image:
         linear-gradient(
           rgba(2, 26, 51, 0.48),
@@ -62,22 +75,21 @@
       background-attachment: fixed;
     }
 
-    /* MAIN CARD */
-
+    /* ==========================================================================
+       4. MAIN ESTIMATOR CARD CONTAINER
+       ========================================================================== */
     .estimator-card {
       width: 100%;
       max-width: 850px;
-
       background: var(--white);
-
       border-radius: 16px;
       overflow: hidden;
-
       box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
     }
 
-    /* HEADER */
-
+    /* ==========================================================================
+       5. CARD HEADER (BRAND LOGO & TAGLINE)
+       ========================================================================== */
     .card-header {
       min-height: 105px;
       padding: 22px 35px;
@@ -113,8 +125,9 @@
       text-align: right;
     }
 
-    /* CONTENT */
-
+    /* ==========================================================================
+       6. CARD BODY & INTRODUCTORY COPY
+       ========================================================================== */
     .card-content {
       padding: 38px 40px 32px;
     }
@@ -143,8 +156,9 @@
       margin-bottom: 32px;
     }
 
-    /* USAGE SLIDER */
-
+    /* ==========================================================================
+       7. ANNUAL ELECTRICITY USAGE SLIDER PANEL
+       ========================================================================== */
     .usage-panel {
       padding: 26px 28px;
       background: var(--mayer-cloud);
@@ -180,6 +194,7 @@
       font-weight: 500;
     }
 
+    /* Custom range slider track */
     .slider {
       width: 100%;
       height: 8px;
@@ -191,6 +206,7 @@
       cursor: pointer;
     }
 
+    /* Slider thumb for Chrome, Edge, and Safari */
     .slider::-webkit-slider-thumb {
       appearance: none;
       -webkit-appearance: none;
@@ -203,6 +219,7 @@
       cursor: grab;
     }
 
+    /* Slider thumb for Firefox */
     .slider::-moz-range-thumb {
       width: 15px;
       height: 15px;
@@ -220,8 +237,9 @@
       margin-top: 13px;
     }
 
-    /* RESULTS */
-
+    /* ==========================================================================
+       8. ESTIMATED SYSTEM RESULTS GRID
+       ========================================================================== */
     .results-heading {
       color: var(--mayer-night);
       font-size: 16px;
@@ -243,6 +261,7 @@
       background: var(--white);
     }
 
+    /* Highlighted primary card for recommended panel count */
     .result-box.primary {
       background: var(--mayer-blue);
       border-color: var(--mayer-blue);
@@ -281,8 +300,9 @@
       color: rgba(255, 255, 255, 0.80);
     }
 
-    /* DISCLAIMER */
-
+    /* ==========================================================================
+       9. DISCLAIMER & CARD FOOTER
+       ========================================================================== */
     .disclaimer {
       margin-top: 25px;
       padding-top: 19px;
@@ -295,8 +315,6 @@
     .disclaimer strong {
       color: var(--mayer-blue);
     }
-
-    /* FOOTER */
 
     .card-footer {
       padding: 16px 40px;
@@ -322,11 +340,13 @@
       letter-spacing: 1px;
     }
 
-    /* RESPONSIVE */
-
+    /* ==========================================================================
+       10. MOBILE & SMALL-SCREEN RESPONSIVE OVERRIDES
+       ========================================================================== */
     @media (max-width: 600px) {
       .page-background {
         padding: 20px 12px;
+        /* Disable fixed background attachment on mobile for smoother scrolling */
         background-attachment: scroll;
       }
 
@@ -359,6 +379,7 @@
         align-items: flex-start;
       }
 
+      /* Stack result boxes into a single column on narrow screens */
       .results-grid {
         grid-template-columns: 1fr;
       }
@@ -376,12 +397,14 @@
 
 <body>
 
+  <!-- Full-screen background wrapper -->
   <main class="page-background">
 
+    <!-- Main interactive estimator container -->
     <section class="estimator-card">
 
+      <!-- Top Brand Header -->
       <header class="card-header">
-
         <div class="logo-container">
           <img
             src="./mayer-logo-horizontal.png"
@@ -394,9 +417,9 @@
           Smarter Energy Solutions.<br>
           Built for a Brighter Future.
         </p>
-
       </header>
 
+      <!-- Estimator Content Area -->
       <div class="card-content">
 
         <p class="eyebrow">Solar Planning Tool</p>
@@ -411,21 +434,21 @@
           below to explore the estimated system requirements.
         </p>
 
+        <!-- Annual kWh Usage Input Section -->
         <section class="usage-panel">
-
           <div class="usage-heading">
-
             <label for="usageSlider" class="usage-label">
               Annual Electricity Usage
             </label>
 
+            <!-- Live formatted readout updated by JavaScript -->
             <div class="usage-value">
               <span id="usageValue">12,000</span>
               <span class="usage-unit">kWh/year</span>
             </div>
-
           </div>
 
+          <!-- Range slider controlling annual electricity consumption -->
           <input
             type="range"
             id="usageSlider"
@@ -436,22 +459,22 @@
             value="12000"
           >
 
+          <!-- Min, midpoint, and max scale markers -->
           <div class="slider-labels">
             <span>4,000 kWh</span>
             <span>14,000 kWh</span>
             <span>24,000 kWh</span>
           </div>
-
         </section>
 
+        <!-- Calculated System Output Section -->
         <h2 class="results-heading">
           Estimated System Requirements
         </h2>
 
         <div class="results-grid">
-
+          <!-- Output Card 1: Number of 400W Solar Panels -->
           <article class="result-box primary">
-
             <p class="result-label">Recommended Array</p>
 
             <div class="result-number">
@@ -461,11 +484,10 @@
             <p class="result-description">
               Estimated number of 400W solar panels
             </p>
-
           </article>
 
+          <!-- Output Card 2: Total System DC Capacity in kWp -->
           <article class="result-box">
-
             <p class="result-label">System Capacity</p>
 
             <div class="result-number">
@@ -476,34 +498,29 @@
             <p class="result-description">
               Estimated DC module nameplate capacity
             </p>
-
           </article>
-
         </div>
 
+        <!-- Engineering & Planning Disclaimer -->
         <div class="disclaimer">
-
           <strong>Important Notice:</strong>
-
           This estimator provides an illustrative planning estimate
           using an assumed annual energy yield of 600 kWh per 400W
           panel. Actual system requirements may vary depending on
           location, roof orientation, shading, equipment selection,
           site conditions, and professional engineering assessment.
           This is not a quotation or a guarantee of energy production.
-
         </div>
 
       </div>
 
+      <!-- Bottom Card Footer -->
       <footer class="card-footer">
-
         <p class="footer-text">
           For preliminary planning purposes only.
         </p>
 
         <p class="footer-brand">MAYER</p>
-
       </footer>
 
     </section>
@@ -511,33 +528,42 @@
   </main>
 
   <script>
-    /* CONFIGURATION */
-
+    /* ==========================================================================
+       1. ESTIMATOR CONFIGURATION CONSTANTS
+       Adjust these values to change slider bounds or panel specifications.
+       ========================================================================== */
     const CONFIG = {
-      minimumUsage: 4000,
-      maximumUsage: 24000,
-      step: 500,
-      defaultUsage: 12000,
-      panelWattage: 400,
-      annualYieldPerPanel: 600
+      minimumUsage: 4000,         // Minimum slider input (kWh/year)
+      maximumUsage: 24000,        // Maximum slider input (kWh/year)
+      step: 500,                  // Slider increment step (kWh/year)
+      defaultUsage: 12000,        // Initial slider position on page load
+      panelWattage: 400,          // Individual solar panel rating in Watts (W)
+      annualYieldPerPanel: 600    // Assumed annual output per panel (kWh/year)
     };
 
-    /* ELEMENTS */
-
+    /* ==========================================================================
+       2. DOM ELEMENT REFERENCES
+       ========================================================================== */
     const slider = document.getElementById("usageSlider");
     const usageDisplay = document.getElementById("usageValue");
     const panelDisplay = document.getElementById("panelCount");
-    const capacityDisplay =
-      document.getElementById("systemCapacity");
+    const capacityDisplay = document.getElementById("systemCapacity");
 
-    /* FORMAT NUMBERS */
+    /* ==========================================================================
+       3. HELPER & CALCULATION FUNCTIONS
+       ========================================================================== */
 
+    /**
+     * Formats a number with standard US thousand separators (e.g., 12000 -> "12,000").
+     */
     function formatNumber(value) {
       return new Intl.NumberFormat("en-US").format(value);
     }
 
-    /* CALCULATE SYSTEM */
-
+    /**
+     * Calculates the required number of panels (rounded up) and total DC kWp capacity
+     * for a given annual electricity usage in kWh.
+     */
     function calculateSolarSystem(annualUsage) {
       const panels = Math.ceil(
         annualUsage / CONFIG.annualYieldPerPanel
@@ -552,7 +578,33 @@
       };
     }
 
-    /* UPDATE RESULTS */
-
+    /**
+     * Reads the current slider value, recalculates system metrics,
+     * and updates the UI text displays in real time.
+     */
     function updateEstimator() {
-      const annualUsage
+      const annualUsage = Number(slider.value);
+      const result = calculateSolarSystem(annualUsage);
+
+      usageDisplay.textContent = formatNumber(annualUsage);
+      panelDisplay.textContent = formatNumber(result.panels);
+      capacityDisplay.textContent = result.capacity.toFixed(1);
+    }
+
+    /* ==========================================================================
+       4. INITIALIZATION & EVENT LISTENERS
+       ========================================================================== */
+    slider.min = CONFIG.minimumUsage;
+    slider.max = CONFIG.maximumUsage;
+    slider.step = CONFIG.step;
+    slider.value = CONFIG.defaultUsage;
+
+    // Recalculate immediately whenever the user drags or moves the slider
+    slider.addEventListener("input", updateEstimator);
+
+    // Run once on initial page load to sync displayed values with defaultUsage
+    updateEstimator();
+  </script>
+
+</body>
+</html>
